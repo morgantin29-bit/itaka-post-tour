@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dónde Comer — Itaka Tours Venecia</title>
-  <meta name="description" content="Restaurantes, pizzerías, heladerías y bares recomendados por los guías de Itaka Tours en Venecia." />
+  <meta name="description" content="Restaurantes, pizzerías, heladerías y bares recomendados por los guías de Itaka Tours en Venecia. Encuentra los más cercanos a ti." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
@@ -48,7 +48,7 @@
   <main>
 
     <!-- HERO INTERIOR -->
-    <section class="hero-page">
+    <section class="hero-page hero-page--compact">
       <div class="hero-bg" style="background-image: url('Images/banners/DSC08691-Mejorado-NR.webp');"></div>
       <div class="hero-overlay"></div>
       <div class="container hero-page-content">
@@ -60,589 +60,401 @@
 
 
     <!-- ════════════════════════════════════════
-         ACORDEÓN DE CATEGORÍAS GASTRONÓMICAS
-         Para añadir una nueva categoría: copiar un bloque
-         .accordion-item completo y actualizar su contenido.
-         Imagen de fondo: agregar en Images/Categorias/
+         LUGARES RECOMENDADOS
+         Para añadir un lugar: copiar un <article class="place-card">
+         y cambiar data-cat, data-zone, data-lat, data-lng, textos y
+         los 2 enlaces. lat/lng: clic derecho sobre el sitio en Google
+         Maps (van también en el enlace "Cómo llegar").
+         Opcionales: place-tag (cocina), place-desc, place-tip (qué pedir).
     ════════════════════════════════════════ -->
-    <section class="section section-bg-dark">
+    <section class="food section-bg-dark" id="gastronomia">
       <div class="container">
 
-        <div class="section-header reveal">
-          <span class="section-label">Gastronomía veneciana</span>
-          <h2 class="section-title">Recomendaciones <span>de nuestros guías</span></h2>
-          <div class="gold-line"></div>
-          <p class="section-subtitle">Abre cada categoría para ver los sitios recomendados. Locales donde comen los que conocen Venecia de verdad.</p>
+        <h2 class="sr-only">Lugares recomendados por nuestros guías</h2>
+
+        <div class="food-tools">
+          <button type="button" class="food-near" id="foodNear">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span id="foodNearLabel">Cerca de mí</span>
+          </button>
+          <label class="food-zone">
+            <span class="sr-only">Zona de Venecia</span>
+            <select id="foodZone">
+              <option value="">Toda Venecia</option>
+              <option value="San Marco">San Marco</option>
+              <option value="Castello">Castello (este de San Marco)</option>
+              <option value="Cannaregio">Cannaregio (Strada Nova, Gueto)</option>
+              <option value="San Polo">San Polo (Rialto, Frari)</option>
+              <option value="Santa Croce">Santa Croce (San Giacomo)</option>
+              <option value="Dorsoduro">Dorsoduro (Santa Margherita)</option>
+            </select>
+          </label>
         </div>
 
-        <div class="accordion" id="gastronomia">
+        <!-- data-cat debe coincidir con el data-cat de las tarjetas -->
+        <div class="food-filters" id="foodFilters" role="group" aria-label="Tipo de lugar">
+          <button type="button" class="food-filter" data-cat="" aria-pressed="true"><span>Todo</span></button>
+          <button type="button" class="food-filter" data-cat="restaurantes" aria-pressed="false" style="background-image: url('Images/Categorias/restaurantes-mini.webp');"><span>Restaurantes</span></button>
+          <button type="button" class="food-filter" data-cat="pizzerias" aria-pressed="false" style="background-image: url('Images/Categorias/pizzerias-mini.webp');"><span>Pizzerías</span></button>
+          <button type="button" class="food-filter" data-cat="heladerias" aria-pressed="false" style="background-image: url('Images/Categorias/heladerias-mini.webp');"><span>Heladerías</span></button>
+          <button type="button" class="food-filter" data-cat="bares" aria-pressed="false" style="background-image: url('Images/Categorias/bares-mini.webp');"><span>Bares y cicheti</span></button>
+          <button type="button" class="food-filter" data-cat="singluten" aria-pressed="false" style="background-image: url('Images/Categorias/sin-gluten-mini.webp');"><span>Sin gluten</span></button>
+          <button type="button" class="food-filter" data-cat="vegano" aria-pressed="false" style="background-image: url('Images/Categorias/vegetarianos-mini.webp');"><span>Vegetariano</span></button>
+        </div>
 
+        <p class="food-status" id="foodStatus" role="status"><strong>32 lugares</strong></p>
+        <p class="food-notice" id="foodGluten" hidden>Si eres celíaco, avísalo siempre antes de pedir y confirma cómo preparan los platos: la carta y la cocina pueden cambiar.</p>
 
-          <!-- ══════════════════════════════════════
-               CATEGORÍA 1: RESTAURANTES
-               Para añadir un restaurante: copiar un
-               bloque .place-card dentro de .places-grid
-          ══════════════════════════════════════ -->
-          <div class="accordion-item" id="cat-restaurantes">
-            <button class="accordion-header" aria-expanded="false" aria-controls="body-restaurantes">
-              <div class="accordion-bg" style="background-image: url('Images/Categorias/restaurantes.webp'); background-position: center 60%;"></div>
-              <div class="accordion-header-content">
-                <div class="accordion-cat-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 2v20"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>
-                  </svg>
-                </div>
-                <div class="accordion-cat-info">
-                  <span class="accordion-cat-count">8 lugares</span>
-                  <h3 class="accordion-cat-title">Restaurantes</h3>
-                </div>
-                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
-            </button>
+        <div class="places-grid" id="foodList">
 
-            <div class="accordion-body" id="body-restaurantes">
-              <div class="accordion-body-inner">
-                <div class="accordion-body-content">
-                  <div class="places-grid">
+          <!-- ── RESTAURANTES ── -->
 
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">01</span>
-                      <h4 class="place-name">Dallo Zio Santa Margherita</h4>
-                      <p class="place-desc">Un clásico del barrio. Ambiente local y auténtico en el corazón del Campo Santa Margherita.</p>
-                      <a href="https://maps.app.goo.gl/L7Lgng4tna2NLDRF7" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">02</span>
-                      <h4 class="place-name">Al Grill</h4>
-                      <span class="place-tag">Carnes · Vinoteca</span>
-                      <p class="place-desc">Carnes a la brasa y vinoteca con decoración rústica. Ideal para los que prefieren alejarse del marisco.</p>
-                      <a href="https://maps.app.goo.gl/atYxbzGGFAdANk767" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">03</span>
-                      <h4 class="place-name">Spicy Puppa</h4>
-                      <span class="place-tag">Mariscos · Pasta</span>
-                      <p class="place-desc">Precios accesibles a solo 10 min de Rialto. Buena relación calidad-precio en ambiente informal.</p>
-                      <p class="place-tip">★ Pide los risottos al frutti di mare</p>
-                      <a href="https://maps.app.goo.gl/mNtq7hNhKGyx33s99" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">04</span>
-                      <h4 class="place-name">Alla Corte Ristorante</h4>
-                      <span class="place-tag">Pizza · Pasta · Música en directo</span>
-                      <p class="place-desc">Cocina tradicional veneciana con pizza y pasta, animado con música en directo. Una velada completa.</p>
-                      <a href="https://maps.app.goo.gl/K16pxfypVJxD9hy66" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">05</span>
-                      <h4 class="place-name">La Piazza</h4>
-                      <span class="place-tag">Pizza · Pasta · Mariscos</span>
-                      <p class="place-desc">Pegado a San Marco con terraza al aire libre. Pizzas, pastas y mariscos frescos con las mejores vistas.</p>
-                      <a href="https://maps.app.goo.gl/Uc4opYFqFtpUMisL7" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">06</span>
-                      <h4 class="place-name">Al Mariner</h4>
-                      <span class="place-tag">Cocina marinera</span>
-                      <p class="place-desc">Cocina marinera veneciana auténtica con producto fresco de temporada. Para los amantes del mar.</p>
-                      <a href="https://maps.app.goo.gl/SPUypLV6HUMf6Pwj7" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">07</span>
-                      <h4 class="place-name">Al Timon</h4>
-                      <span class="place-tag">Mariscos · Filetes · Terraza</span>
-                      <p class="place-desc">Mariscos, filetes y pastas con mesas al aire libre a orillas del canal. Ideal para cenar viendo las góndolas.</p>
-                      <a href="https://maps.app.goo.gl/ogBRczuP9CPDqjKE6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">08</span>
-                      <h4 class="place-name">Trattoria Al Gazzettino</h4>
-                      <span class="place-tag">Carnes · Pescado</span>
-                      <p class="place-desc">Carnes y pescado en ambiente animado y popular entre lugareños. Comida honesta y raciones generosas.</p>
-                      <a href="https://maps.app.goo.gl/PbguXYvkVBWP6XGZA" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <!-- AÑADIR NUEVOS RESTAURANTES AQUÍ — copiar un bloque <article class="place-card"> -->
-
-                  </div>
-                </div>
-              </div>
+          <article class="place-card" data-cat="restaurantes" data-zone="Dorsoduro" data-lat="45.4338367" data-lng="12.3237839">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>Dorsoduro</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Dallo Zio Santa Margherita</h3>
+            <p class="place-desc">Un clásico del barrio. Ambiente local y auténtico en el corazón del Campo Santa Margherita.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4338367,12.3237839&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Dallo Zio Santa Margherita"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/L7Lgng4tna2NLDRF7" target="_blank" rel="noopener" aria-label="Horario y reseñas de Dallo Zio Santa Margherita">Horario y reseñas</a>
             </div>
-          </div>
-          <!-- FIN CATEGORÍA RESTAURANTES -->
+          </article>
 
-
-          <!-- ══════════════════════════════════════
-               CATEGORÍA 2: PIZZERÍAS
-          ══════════════════════════════════════ -->
-          <div class="accordion-item" id="cat-pizzerias">
-            <button class="accordion-header" aria-expanded="false" aria-controls="body-pizzerias">
-              <div class="accordion-bg" style="background-image: url('Images/Categorias/pizzerias.webp'); background-position: center 60%;"></div>
-              <div class="accordion-header-content">
-                <div class="accordion-cat-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m12 14-1 1"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m13.75 18.25-1.25 1.42"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.775 5.654a15.68 15.68 0 0 0-12.121 12.12"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.8 9.3a1 1 0 0 0 2.1 7.7"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z"/>
-                  </svg>
-                </div>
-                <div class="accordion-cat-info">
-                  <span class="accordion-cat-count">4 lugares</span>
-                  <h3 class="accordion-cat-title">Pizzerías</h3>
-                </div>
-                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
-            </button>
-
-            <div class="accordion-body" id="body-pizzerias">
-              <div class="accordion-body-inner">
-                <div class="accordion-body-content">
-                  <div class="places-grid">
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">01</span>
-                      <h4 class="place-name">Antico Forno</h4>
-                      <span class="place-tag">Pizza al corte · Para llevar</span>
-                      <p class="place-desc">Pizza de masa fina y por porción con cerveza artesanal. Perfecta para comer caminando por Venecia.</p>
-                      <a href="https://maps.app.goo.gl/dPrK3z4PhLZ5o6wc6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">02</span>
-                      <h4 class="place-name">1000 Gourmet</h4>
-                      <span class="place-tag">Pizza · Pasta · Km 0</span>
-                      <p class="place-desc">Pizza, pasta e ingredientes locales sostenibles. Cocina de proximidad con mucho sabor.</p>
-                      <a href="https://maps.app.goo.gl/vvVzP3Cw8xnyLdBy8" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">03</span>
-                      <h4 class="place-name">Ai Do Archi</h4>
-                      <a href="https://maps.app.goo.gl/j2b4EHptZdejnXKk6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">04</span>
-                      <h4 class="place-name">Rossopomodoro</h4>
-                      <a href="https://maps.app.goo.gl/nZg7xbR5ugJLNtSQ8" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <!-- AÑADIR NUEVAS PIZZERÍAS AQUÍ -->
-
-                  </div>
-                </div>
-              </div>
+          <article class="place-card" data-cat="restaurantes" data-zone="San Marco" data-lat="45.433908" data-lng="12.3350341">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Al Grill</h3>
+            <p class="place-tag">Carnes · Vinoteca</p>
+            <p class="place-desc">Carnes a la brasa y vinoteca con decoración rústica. Ideal para los que prefieren alejarse del marisco.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.433908,12.3350341&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Al Grill"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/atYxbzGGFAdANk767" target="_blank" rel="noopener" aria-label="Horario y reseñas de Al Grill">Horario y reseñas</a>
             </div>
-          </div>
-          <!-- FIN CATEGORÍA PIZZERÍAS -->
+          </article>
 
-
-          <!-- ══════════════════════════════════════
-               CATEGORÍA 3: HELADERÍAS
-          ══════════════════════════════════════ -->
-          <div class="accordion-item" id="cat-heladerias">
-            <button class="accordion-header" aria-expanded="false" aria-controls="body-heladerias">
-              <div class="accordion-bg" style="background-image: url('Images/Categorias/heladerias.webp'); background-position: center 35%;"></div>
-              <div class="accordion-header-content">
-                <div class="accordion-cat-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 7A5 5 0 0 0 7 7"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"/>
-                  </svg>
-                </div>
-                <div class="accordion-cat-info">
-                  <span class="accordion-cat-count">4 lugares</span>
-                  <h3 class="accordion-cat-title">Heladerías</h3>
-                </div>
-                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
-            </button>
-
-            <div class="accordion-body" id="body-heladerias">
-              <div class="accordion-body-inner">
-                <div class="accordion-body-content">
-                  <div class="places-grid">
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">01</span>
-                      <h4 class="place-name">Gelatoteca Suso</h4>
-                      <a href="https://maps.app.goo.gl/VsfnaPws9bvW6Cwg6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">02</span>
-                      <h4 class="place-name">Gelateria il Doge</h4>
-                      <a href="https://maps.app.goo.gl/bnfEdg7mmuR9cyj79" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">03</span>
-                      <h4 class="place-name">Gelateria Gallonetto</h4>
-                      <a href="https://maps.app.goo.gl/GaW4ASWD763cSEyN6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">04</span>
-                      <h4 class="place-name">Bacaro del Gelato</h4>
-                      <a href="https://maps.app.goo.gl/1UoR45ukTshzFx2N7" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <!-- AÑADIR NUEVAS HELADERÍAS AQUÍ -->
-
-                  </div>
-                </div>
-              </div>
+          <article class="place-card" data-cat="restaurantes" data-zone="Cannaregio" data-lat="45.4406378" data-lng="12.3370976">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Spicy Puppa</h3>
+            <p class="place-tag">Mariscos · Pasta</p>
+            <p class="place-desc">Precios accesibles a solo 10 min de Rialto. Buena relación calidad-precio en ambiente informal.</p>
+            <p class="place-tip">★ Pide los risottos al frutti di mare</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4406378,12.3370976&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Spicy Puppa"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/mNtq7hNhKGyx33s99" target="_blank" rel="noopener" aria-label="Horario y reseñas de Spicy Puppa">Horario y reseñas</a>
             </div>
-          </div>
-          <!-- FIN CATEGORÍA HELADERÍAS -->
+          </article>
 
-
-          <!-- ══════════════════════════════════════
-               CATEGORÍA 4: BARES Y CICHETERÍAS
-          ══════════════════════════════════════ -->
-          <div class="accordion-item" id="cat-bares">
-            <button class="accordion-header" aria-expanded="false" aria-controls="body-bares">
-              <div class="accordion-bg" style="background-image: url('Images/Categorias/bares.webp'); background-position: center 50%;"></div>
-              <div class="accordion-header-content">
-                <div class="accordion-cat-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 22h8"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 10h10"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v7"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5"/>
-                  </svg>
-                </div>
-                <div class="accordion-cat-info">
-                  <span class="accordion-cat-count">6 lugares</span>
-                  <h3 class="accordion-cat-title">Bares y Cicheterías</h3>
-                </div>
-                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
-            </button>
-
-            <div class="accordion-body" id="body-bares">
-              <div class="accordion-body-inner">
-                <div class="accordion-body-content">
-                  <div class="places-grid">
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">01</span>
-                      <h4 class="place-name">Osteria Al Tappo</h4>
-                      <span class="place-tag">Vin e Cicheti</span>
-                      <p class="place-desc">Vinos locales y cicheti (tapas venecianas) en un bacaro de barrio, exactamente como debe ser.</p>
-                      <a href="https://maps.app.goo.gl/PKRurYkb7JxVf2A36" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">02</span>
-                      <h4 class="place-name">Bacaro ae Bricoe</h4>
-                      <a href="https://maps.app.goo.gl/ybufFUGMbN5anVSg9" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">03</span>
-                      <h4 class="place-name">Cicchetteria da Luca e Fred</h4>
-                      <a href="https://maps.app.goo.gl/yi2xNpiwrCoE1Gk2A" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">04</span>
-                      <h4 class="place-name">Magna Bevi Tasi</h4>
-                      <a href="https://maps.app.goo.gl/UZuzxzorfHEBjrYE6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">05</span>
-                      <h4 class="place-name">Caffè dei Frari</h4>
-                      <a href="https://maps.app.goo.gl/hXc1EaEBUyTrSNKp9" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">06</span>
-                      <h4 class="place-name">Osteria Alla Rampa</h4>
-                      <a href="https://maps.app.goo.gl/JnWEzbA8JtVN3KRWA" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <!-- AÑADIR NUEVOS BARES AQUÍ -->
-
-                  </div>
-                </div>
-              </div>
+          <article class="place-card" data-cat="restaurantes" data-zone="Castello" data-lat="45.4385699" data-lng="12.3415917">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Alla Corte Ristorante</h3>
+            <p class="place-tag">Pizza · Pasta · Música en directo</p>
+            <p class="place-desc">Cocina tradicional veneciana con pizza y pasta, animado con música en directo. Una velada completa.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4385699,12.3415917&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Alla Corte Ristorante"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/K16pxfypVJxD9hy66" target="_blank" rel="noopener" aria-label="Horario y reseñas de Alla Corte Ristorante">Horario y reseñas</a>
             </div>
-          </div>
-          <!-- FIN CATEGORÍA BARES -->
+          </article>
 
-
-          <!-- ══════════════════════════════════════
-               CATEGORÍA 5: SIN GLUTEN / CELÍACOS
-          ══════════════════════════════════════ -->
-          <div class="accordion-item" id="cat-singluten">
-            <button class="accordion-header" aria-expanded="false" aria-controls="body-singluten">
-              <div class="accordion-bg" style="background-image: url('Images/Categorias/sin-gluten.webp'); background-position: center 70%;"></div>
-              <div class="accordion-header-content">
-                <div class="accordion-cat-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                  </svg>
-                </div>
-                <div class="accordion-cat-info">
-                  <span class="accordion-cat-count">7 lugares</span>
-                  <h3 class="accordion-cat-title">Sin Gluten / Celíacos</h3>
-                </div>
-                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
-            </button>
-
-            <div class="accordion-body" id="body-singluten">
-              <div class="accordion-body-inner">
-                <div class="accordion-body-content">
-                  <div class="places-grid">
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">01</span>
-                      <h4 class="place-name">Ristorante Da Poggi</h4>
-                      <span class="place-tag">Sin gluten · Cocina veneciana</span>
-                      <p class="place-desc">Cocina veneciana tradicional con opciones sin gluten claramente indicadas en carta. Un lugar de confianza para celíacos.</p>
-                      <a href="https://maps.app.goo.gl/eS6AP6wg4tj3Wg299" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">02</span>
-                      <h4 class="place-name">Ae Oche San Giacomo</h4>
-                      <span class="place-tag">Pizza sin gluten · Pasta</span>
-                      <p class="place-desc">Pizzería con base sin gluten disponible y buen ambiente. Una opción accesible para celíacos que no quieren renunciar a la pizza veneciana.</p>
-                      <a href="https://maps.app.goo.gl/hg2DbYDn14WmrsCa6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">03</span>
-                      <h4 class="place-name">Ristorante Vecia Cavana</h4>
-                      <span class="place-tag">Pescado veneciano · Sin gluten</span>
-                      <p class="place-desc">Platos venecianos de pescado, algunos sin gluten, en un antiguo cobertizo para botes del siglo XVI. Historia y sabor en cada plato.</p>
-                      <a href="https://maps.app.goo.gl/RaRu5kxiwiC7Wxtr7" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">04</span>
-                      <h4 class="place-name">Ostaria Antico Dolo</h4>
-                      <span class="place-tag">Osteria · Sin gluten</span>
-                      <p class="place-desc">Osteria de ambiente íntimo y acogedor con opciones sin gluten entre sus tapas y platos del día. Perfecta para una parada informal.</p>
-                      <a href="https://maps.app.goo.gl/jj3r6zjsJK2jQfYs6" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">05</span>
-                      <h4 class="place-name">Ristorante Al Giardinetto da Severino</h4>
-                      <span class="place-tag">Cocina tradicional · Sin gluten</span>
-                      <p class="place-desc">Platos tradicionales de Venecia en una antigua capilla abovedada del siglo XV con un patio cubierto de enredaderas. Romántico e histórico.</p>
-                      <a href="https://maps.app.goo.gl/TFB26YjvXbx3yGP96" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">06</span>
-                      <h4 class="place-name">Al Vecio Canton</h4>
-                      <span class="place-tag">Pizza · Platos regionales</span>
-                      <p class="place-desc">Restaurante de estilo taberna de 2 plantas con pizza y platos regionales. Ambiente animado que televisa eventos deportivos.</p>
-                      <a href="https://maps.app.goo.gl/Zt94hyPtWJDCy2uQ9" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">07</span>
-                      <h4 class="place-name">Al Gallo d'Oro</h4>
-                      <span class="place-tag">Sin gluten · Cocina casera</span>
-                      <p class="place-desc">Pequeño local de cocina casera veneciana con buena atención a las intolerancias alimentarias. El gallo de oro de los celíacos en Venecia.</p>
-                      <a href="https://maps.app.goo.gl/QQrR55A7uzsUkHxT8" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                  </div>
-                </div>
-              </div>
+          <article class="place-card" data-cat="restaurantes" data-zone="San Marco" data-lat="45.4357572" data-lng="12.3388307">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">La Piazza</h3>
+            <p class="place-tag">Pizza · Pasta · Mariscos</p>
+            <p class="place-desc">Pegado a San Marco con terraza al aire libre. Pizzas, pastas y mariscos frescos con las mejores vistas.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4357572,12.3388307&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a La Piazza"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/Uc4opYFqFtpUMisL7" target="_blank" rel="noopener" aria-label="Horario y reseñas de La Piazza">Horario y reseñas</a>
             </div>
-          </div>
-          <!-- FIN CATEGORÍA SIN GLUTEN -->
+          </article>
 
-
-          <!-- ══════════════════════════════════════
-               CATEGORÍA 6: VEGETARIANOS / VEGANOS
-          ══════════════════════════════════════ -->
-          <div class="accordion-item" id="cat-vegano">
-            <button class="accordion-header" aria-expanded="false" aria-controls="body-vegano">
-              <div class="accordion-bg" style="background-image: url('Images/Categorias/vegetarianos.webp'); background-position: center 40%;"></div>
-              <div class="accordion-header-content">
-                <div class="accordion-cat-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/>
-                  </svg>
-                </div>
-                <div class="accordion-cat-info">
-                  <span class="accordion-cat-count">3 lugares</span>
-                  <h3 class="accordion-cat-title">Vegetarianos / Veganos</h3>
-                </div>
-                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
-            </button>
-
-            <div class="accordion-body" id="body-vegano">
-              <div class="accordion-body-inner">
-                <div class="accordion-body-content">
-                  <div class="places-grid">
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">01</span>
-                      <h4 class="place-name">Al Theatro</h4>
-                      <span class="place-tag">Vegetariano · Vegano</span>
-                      <p class="place-desc">A pasos de los grandes teatros venecianos, ofrece una cocina de mercado ligera y creativa. Ideal para una cena sin prisas en un ambiente cultivado.</p>
-                      <a href="https://maps.app.goo.gl/eBmCJC7E89L1t1CGA" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">02</span>
-                      <h4 class="place-name">La Zucca</h4>
-                      <span class="place-tag">Vegetariano · De temporada</span>
-                      <p class="place-desc">Platos venecianos de temporada con muchas opciones vegetarianas, en un restaurante acogedor con terraza junto al canal.</p>
-                      <a href="https://maps.app.goo.gl/dzj6qzhgS3nENe749" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                    <article class="place-card">
-                      <span class="place-number" aria-hidden="true">03</span>
-                      <h4 class="place-name">La Tecia Vegana</h4>
-                      <span class="place-tag">100% Vegano · Pasta · Postres</span>
-                      <p class="place-desc">Restaurante agradable especializado en platos veganos: pasta, ensaladas y postres. Una propuesta honesta y sabrosa sin concesiones.</p>
-                      <a href="https://maps.app.goo.gl/uwnZk6a6MxYgzNPW7" target="_blank" rel="noopener" class="btn btn-map" aria-label="Ver en Google Maps">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="11" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Ver en Maps
-                      </a>
-                    </article>
-
-                  </div>
-                </div>
-              </div>
+          <article class="place-card" data-cat="restaurantes" data-zone="Cannaregio" data-lat="45.445312" data-lng="12.329408">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Al Mariner</h3>
+            <p class="place-tag">Cocina marinera</p>
+            <p class="place-desc">Cocina marinera veneciana auténtica con producto fresco de temporada. Para los amantes del mar.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.445312,12.329408&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Al Mariner"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/SPUypLV6HUMf6Pwj7" target="_blank" rel="noopener" aria-label="Horario y reseñas de Al Mariner">Horario y reseñas</a>
             </div>
-          </div>
-          <!-- FIN CATEGORÍA VEGETARIANOS / VEGANOS -->
+          </article>
 
+          <article class="place-card" data-cat="restaurantes" data-zone="Cannaregio" data-lat="45.4455545" data-lng="12.3284179">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Al Timon</h3>
+            <p class="place-tag">Mariscos · Filetes · Terraza</p>
+            <p class="place-desc">Mariscos, filetes y pastas con mesas al aire libre a orillas del canal. Ideal para cenar viendo las góndolas.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4455545,12.3284179&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Al Timon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/ogBRczuP9CPDqjKE6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Al Timon">Horario y reseñas</a>
+            </div>
+          </article>
 
-          <!-- ══════════════════════════════════════
-               NUEVA CATEGORÍA — plantilla:
-               1. Copiar un bloque .accordion-item completo
-               2. Cambiar id, aria-controls, imagen de fondo,
-                  icono SVG, count, título y places-grid
-               3. Añadir imagen en Images/Categorias/
-          ══════════════════════════════════════ -->
+          <article class="place-card" data-cat="restaurantes" data-zone="San Marco" data-lat="45.4364218" data-lng="12.3377494">
+            <p class="place-meta"><span class="place-cat">Restaurante</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Trattoria Al Gazzettino</h3>
+            <p class="place-tag">Carnes · Pescado</p>
+            <p class="place-desc">Carnes y pescado en ambiente animado y popular entre lugareños. Comida honesta y raciones generosas.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4364218,12.3377494&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Trattoria Al Gazzettino"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/PbguXYvkVBWP6XGZA" target="_blank" rel="noopener" aria-label="Horario y reseñas de Trattoria Al Gazzettino">Horario y reseñas</a>
+            </div>
+          </article>
 
+          <!-- ── PIZZERÍAS ── -->
+
+          <article class="place-card" data-cat="pizzerias" data-zone="San Polo" data-lat="45.438174" data-lng="12.3335526">
+            <p class="place-meta"><span class="place-cat">Pizzería</span> <span>San Polo</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Antico Forno</h3>
+            <p class="place-tag">Pizza al corte · Para llevar</p>
+            <p class="place-desc">Pizza de masa fina y por porción con cerveza artesanal. Perfecta para comer caminando por Venecia.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.438174,12.3335526&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Antico Forno"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/dPrK3z4PhLZ5o6wc6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Antico Forno">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="pizzerias" data-zone="San Marco" data-lat="45.4358181" data-lng="12.3388957">
+            <p class="place-meta"><span class="place-cat">Pizzería</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">1000 Gourmet</h3>
+            <p class="place-tag">Pizza · Pasta · Km 0</p>
+            <p class="place-desc">Pizza, pasta e ingredientes locales sostenibles. Cocina de proximidad con mucho sabor.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4358181,12.3388957&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a 1000 Gourmet"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/vvVzP3Cw8xnyLdBy8" target="_blank" rel="noopener" aria-label="Horario y reseñas de 1000 Gourmet">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="pizzerias" data-zone="Castello" data-lat="45.4387121" data-lng="12.342748">
+            <p class="place-meta"><span class="place-cat">Pizzería</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Ai Do Archi</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4387121,12.342748&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Ai Do Archi"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/j2b4EHptZdejnXKk6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Ai Do Archi">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="pizzerias" data-zone="San Marco" data-lat="45.4353909" data-lng="12.3400331">
+            <p class="place-meta"><span class="place-cat">Pizzería</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Rossopomodoro</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4353909,12.3400331&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Rossopomodoro"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/nZg7xbR5ugJLNtSQ8" target="_blank" rel="noopener" aria-label="Horario y reseñas de Rossopomodoro">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <!-- ── HELADERÍAS ── -->
+
+          <article class="place-card" data-cat="heladerias" data-zone="San Marco" data-lat="45.4389856" data-lng="12.3371667">
+            <p class="place-meta"><span class="place-cat">Heladería</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Gelatoteca Suso</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4389856,12.3371667&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Gelatoteca Suso"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/VsfnaPws9bvW6Cwg6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Gelatoteca Suso">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="heladerias" data-zone="Dorsoduro" data-lat="45.4338559" data-lng="12.3240379">
+            <p class="place-meta"><span class="place-cat">Heladería</span> <span>Dorsoduro</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Gelateria il Doge</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4338559,12.3240379&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Gelateria il Doge"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/bnfEdg7mmuR9cyj79" target="_blank" rel="noopener" aria-label="Horario y reseñas de Gelateria il Doge">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="heladerias" data-zone="Castello" data-lat="45.437232" data-lng="12.3393162">
+            <p class="place-meta"><span class="place-cat">Heladería</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Gelateria Gallonetto</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.437232,12.3393162&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Gelateria Gallonetto"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/GaW4ASWD763cSEyN6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Gelateria Gallonetto">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="heladerias" data-zone="Cannaregio" data-lat="45.4440787" data-lng="12.3330303">
+            <p class="place-meta"><span class="place-cat">Heladería</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Bacaro del Gelato</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4440787,12.3330303&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Bacaro del Gelato"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/1UoR45ukTshzFx2N7" target="_blank" rel="noopener" aria-label="Horario y reseñas de Bacaro del Gelato">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <!-- ── BARES Y CICHETI ── -->
+
+          <article class="place-card" data-cat="bares" data-zone="Cannaregio" data-lat="45.4451905" data-lng="12.3261414">
+            <p class="place-meta"><span class="place-cat">Bar</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Osteria Al Tappo</h3>
+            <p class="place-tag">Vin e Cicheti</p>
+            <p class="place-desc">Vinos locales y cicheti (tapas venecianas) en un bacaro de barrio, exactamente como debe ser.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4451905,12.3261414&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Osteria Al Tappo"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/PKRurYkb7JxVf2A36" target="_blank" rel="noopener" aria-label="Horario y reseñas de Osteria Al Tappo">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="bares" data-zone="Cannaregio" data-lat="45.4453545" data-lng="12.3292389">
+            <p class="place-meta"><span class="place-cat">Bar</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Bacaro ae Bricoe</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4453545,12.3292389&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Bacaro ae Bricoe"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/ybufFUGMbN5anVSg9" target="_blank" rel="noopener" aria-label="Horario y reseñas de Bacaro ae Bricoe">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="bares" data-zone="Cannaregio" data-lat="45.4436472" data-lng="12.326223">
+            <p class="place-meta"><span class="place-cat">Bar</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Cicchetteria da Luca e Fred</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4436472,12.326223&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Cicchetteria da Luca e Fred"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/yi2xNpiwrCoE1Gk2A" target="_blank" rel="noopener" aria-label="Horario y reseñas de Cicchetteria da Luca e Fred">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="bares" data-zone="Castello" data-lat="45.4349681" data-lng="12.3415833">
+            <p class="place-meta"><span class="place-cat">Bar</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Magna Bevi Tasi</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4349681,12.3415833&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Magna Bevi Tasi"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/UZuzxzorfHEBjrYE6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Magna Bevi Tasi">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="bares" data-zone="San Polo" data-lat="45.4373345" data-lng="12.3272515">
+            <p class="place-meta"><span class="place-cat">Bar</span> <span>San Polo</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Caffè dei Frari</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4373345,12.3272515&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Caffè dei Frari"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/hXc1EaEBUyTrSNKp9" target="_blank" rel="noopener" aria-label="Horario y reseñas de Caffè dei Frari">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="bares" data-zone="Castello" data-lat="45.4348488" data-lng="12.3469266">
+            <p class="place-meta"><span class="place-cat">Bar</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Osteria Alla Rampa</h3>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4348488,12.3469266&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Osteria Alla Rampa"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/JnWEzbA8JtVN3KRWA" target="_blank" rel="noopener" aria-label="Horario y reseñas de Osteria Alla Rampa">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <!-- ── SIN GLUTEN ── -->
+
+          <article class="place-card" data-cat="singluten" data-zone="Cannaregio" data-lat="45.4433668" data-lng="12.3311126">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Ristorante Da Poggi</h3>
+            <p class="place-tag">Sin gluten · Cocina veneciana</p>
+            <p class="place-desc">Cocina veneciana tradicional con opciones sin gluten claramente indicadas en carta. Un lugar de confianza para celíacos.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4433668,12.3311126&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Ristorante Da Poggi"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/eS6AP6wg4tj3Wg299" target="_blank" rel="noopener" aria-label="Horario y reseñas de Ristorante Da Poggi">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="singluten" data-zone="Santa Croce" data-lat="45.4393903" data-lng="12.3278431">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>Santa Croce</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Ae Oche San Giacomo</h3>
+            <p class="place-tag">Pizza sin gluten · Pasta</p>
+            <p class="place-desc">Pizzería con base sin gluten disponible y buen ambiente. Una opción accesible para celíacos que no quieren renunciar a la pizza veneciana.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4393903,12.3278431&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Ae Oche San Giacomo"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/hg2DbYDn14WmrsCa6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Ae Oche San Giacomo">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="singluten" data-zone="Cannaregio" data-lat="45.4410709" data-lng="12.3375013">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>Cannaregio</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Ristorante Vecia Cavana</h3>
+            <p class="place-tag">Pescado veneciano · Sin gluten</p>
+            <p class="place-desc">Platos venecianos de pescado, algunos sin gluten, en un antiguo cobertizo para botes del siglo XVI. Historia y sabor en cada plato.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4410709,12.3375013&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Ristorante Vecia Cavana"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/RaRu5kxiwiC7Wxtr7" target="_blank" rel="noopener" aria-label="Horario y reseñas de Ristorante Vecia Cavana">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="singluten" data-zone="San Polo" data-lat="45.4384857" data-lng="12.3339789">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>San Polo</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Ostaria Antico Dolo</h3>
+            <p class="place-tag">Osteria · Sin gluten</p>
+            <p class="place-desc">Osteria de ambiente íntimo y acogedor con opciones sin gluten entre sus tapas y platos del día. Perfecta para una parada informal.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4384857,12.3339789&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Ostaria Antico Dolo"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/jj3r6zjsJK2jQfYs6" target="_blank" rel="noopener" aria-label="Horario y reseñas de Ostaria Antico Dolo">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="singluten" data-zone="Castello" data-lat="45.4360802" data-lng="12.3426664">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Ristorante Al Giardinetto da Severino</h3>
+            <p class="place-tag">Cocina tradicional · Sin gluten</p>
+            <p class="place-desc">Platos tradicionales de Venecia en una antigua capilla abovedada del siglo XV con un patio cubierto de enredaderas. Romántico e histórico.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4360802,12.3426664&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Ristorante Al Giardinetto da Severino"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/TFB26YjvXbx3yGP96" target="_blank" rel="noopener" aria-label="Horario y reseñas de Ristorante Al Giardinetto da Severino">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="singluten" data-zone="Castello" data-lat="45.4359757" data-lng="12.3425492">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>Castello</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Al Vecio Canton</h3>
+            <p class="place-tag">Pizza · Platos regionales</p>
+            <p class="place-desc">Restaurante de estilo taberna de 2 plantas con pizza y platos regionales. Ambiente animado que televisa eventos deportivos.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4359757,12.3425492&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Al Vecio Canton"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/Zt94hyPtWJDCy2uQ9" target="_blank" rel="noopener" aria-label="Horario y reseñas de Al Vecio Canton">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="singluten" data-zone="San Marco" data-lat="45.4348791" data-lng="12.3366879">
+            <p class="place-meta"><span class="place-cat">Sin gluten</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Al Gallo d'Oro</h3>
+            <p class="place-tag">Sin gluten · Cocina casera</p>
+            <p class="place-desc">Pequeño local de cocina casera veneciana con buena atención a las intolerancias alimentarias. El gallo de oro de los celíacos en Venecia.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4348791,12.3366879&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Al Gallo d'Oro"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/QQrR55A7uzsUkHxT8" target="_blank" rel="noopener" aria-label="Horario y reseñas de Al Gallo d'Oro">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <!-- ── VEGETARIANO ── -->
+
+          <article class="place-card" data-cat="vegano" data-zone="San Marco" data-lat="45.4339686" data-lng="12.3338341">
+            <p class="place-meta"><span class="place-cat">Vegetariano</span> <span>San Marco</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">Al Theatro</h3>
+            <p class="place-tag">Vegetariano · Vegano</p>
+            <p class="place-desc">A pasos de los grandes teatros venecianos, ofrece una cocina de mercado ligera y creativa. Ideal para una cena sin prisas en un ambiente cultivado.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4339686,12.3338341&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a Al Theatro"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/eBmCJC7E89L1t1CGA" target="_blank" rel="noopener" aria-label="Horario y reseñas de Al Theatro">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="vegano" data-zone="Santa Croce" data-lat="45.4408611" data-lng="12.3285">
+            <p class="place-meta"><span class="place-cat">Vegetariano</span> <span>Santa Croce</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">La Zucca</h3>
+            <p class="place-tag">Vegetariano · De temporada</p>
+            <p class="place-desc">Platos venecianos de temporada con muchas opciones vegetarianas, en un restaurante acogedor con terraza junto al canal.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4408611,12.3285&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a La Zucca"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/dzj6qzhgS3nENe749" target="_blank" rel="noopener" aria-label="Horario y reseñas de La Zucca">Horario y reseñas</a>
+            </div>
+          </article>
+
+          <article class="place-card" data-cat="vegano" data-zone="Dorsoduro" data-lat="45.4330017" data-lng="12.3136035">
+            <p class="place-meta"><span class="place-cat">Vegetariano</span> <span>Dorsoduro</span> <span class="place-dist" hidden></span></p>
+            <h3 class="place-name">La Tecia Vegana</h3>
+            <p class="place-tag">100% Vegano · Pasta · Postres</p>
+            <p class="place-desc">Restaurante agradable especializado en platos veganos: pasta, ensaladas y postres. Una propuesta honesta y sabrosa sin concesiones.</p>
+            <div class="place-actions">
+              <a class="place-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.4330017,12.3136035&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Cómo llegar a La Tecia Vegana"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Cómo llegar</a>
+              <a class="place-more" href="https://maps.app.goo.gl/uwnZk6a6MxYgzNPW7" target="_blank" rel="noopener" aria-label="Horario y reseñas de La Tecia Vegana">Horario y reseñas</a>
+            </div>
+          </article>
 
         </div>
-        <!-- FIN ACORDEÓN -->
 
       </div>
     </section>
 
+  
   </main>
 
 
@@ -693,30 +505,112 @@
   <script src="js/main.js"></script>
 
   <!-- ════════════════════════════════════════
-       ACORDEÓN — Script específico de esta página
+       FILTROS + CERCA DE MÍ — Script específico de esta página
+       La ubicación se usa solo en el teléfono: no se guarda ni se envía.
   ════════════════════════════════════════ -->
   <script>
     (function () {
-      const items = document.querySelectorAll('.accordion-item');
+      const RIALTO = { lat: 45.43798, lng: 12.33589 };
+      const LEJOS  = 6000; // metros: más allá, se ordena desde Rialto
 
-      items.forEach(item => {
-        const header = item.querySelector('.accordion-header');
+      const list    = document.getElementById('foodList');
+      const cards   = Array.from(list.querySelectorAll('.place-card'));
+      const buttons = Array.from(document.querySelectorAll('.food-filter'));
+      const bar     = document.getElementById('foodFilters');
+      const zone    = document.getElementById('foodZone');
+      const near    = document.getElementById('foodNear');
+      const nearTxt = document.getElementById('foodNearLabel');
+      const status  = document.getElementById('foodStatus');
+      const gluten  = document.getElementById('foodGluten');
+      let cat = '';
+      let note = '';
 
-        header.addEventListener('click', () => {
-          const isOpen = item.classList.contains('open');
+      // Distancia en línea recta, en metros (suficiente a escala de ciudad)
+      function meters(a, b) {
+        const rad = Math.PI / 180;
+        const x = (b.lng - a.lng) * rad * Math.cos(a.lat * rad);
+        const y = (b.lat - a.lat) * rad;
+        return Math.hypot(x, y) * 6371000;
+      }
 
-          // Cerrar todos
-          items.forEach(i => {
-            i.classList.remove('open');
-            i.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-          });
+      function label(m) {
+        return m < 995 ? 'a ' + Math.max(10, Math.round(m / 10) * 10) + ' m'
+                       : 'a ' + (m / 1000).toFixed(1).replace('.', ',') + ' km';
+      }
 
-          // Abrir el clicado si estaba cerrado
-          if (!isOpen) {
-            item.classList.add('open');
-            header.setAttribute('aria-expanded', 'true');
-          }
+      function render() {
+        let n = 0;
+        cards.forEach(c => {
+          const show = (!cat || c.dataset.cat === cat) && (!zone.value || c.dataset.zone === zone.value);
+          c.hidden = !show;
+          if (show) n++;
         });
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+        gluten.hidden = cat !== 'singluten';
+
+        const count = document.createElement('strong');
+        count.textContent = n === 1 ? '1 lugar' : n + ' lugares';
+        if (n) status.replaceChildren(count, note ? ' · ' + note : '');
+        else   status.replaceChildren('Aquí todavía no tenemos una recomendación de este tipo. Prueba con otra zona.');
+      }
+
+      // Si la lista ya quedó por encima, volver a su inicio para no perderse
+      function backToTop() {
+        const y = status.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+        if (y < 0) window.scrollBy({ top: y, behavior: 'instant' });
+      }
+
+      function sortFrom(me) {
+        const far = meters(me, RIALTO) > LEJOS;
+        const from = far ? RIALTO : me;
+        cards.forEach(c => { c._m = meters(from, { lat: +c.dataset.lat, lng: +c.dataset.lng }); });
+        cards.sort((a, b) => a._m - b._m).forEach(c => {
+          const d = c.querySelector('.place-dist');
+          d.textContent = label(c._m);
+          d.hidden = false;
+          list.appendChild(c);
+        });
+        note = far ? 'estás lejos de Venecia, así que medimos desde Rialto'
+                   : 'por cercanía, en línea recta';
+        nearTxt.textContent = 'Actualizar';
+      }
+
+      buttons.forEach(b => b.addEventListener('click', () => {
+        cat = b.dataset.cat;
+        render();
+        backToTop();
+        const left = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+        bar.scrollTo({ left: left, behavior: 'smooth' });
+      }));
+
+      zone.addEventListener('change', render);
+
+      near.addEventListener('click', () => {
+        if (near.getAttribute('aria-busy') === 'true') return;
+        if (!navigator.geolocation) {
+          note = 'Tu navegador no permite ver la ubicación. Elige una zona.';
+          return render();
+        }
+        const before = nearTxt.textContent;
+        near.setAttribute('aria-busy', 'true');
+        nearTxt.textContent = 'Buscando…';
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            near.removeAttribute('aria-busy');
+            zone.value = '';
+            sortFrom({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+            render();
+          },
+          err => {
+            near.removeAttribute('aria-busy');
+            nearTxt.textContent = before;
+            note = err.code === 1
+              ? 'No tenemos permiso para ver tu ubicación. Puedes elegir una zona.'
+              : 'No encontramos tu ubicación. Prueba otra vez o elige una zona.';
+            render();
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+        );
       });
     })();
   </script>
