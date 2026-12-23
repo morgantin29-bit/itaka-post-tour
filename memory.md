@@ -45,7 +45,7 @@ Subcarpetas:
 - **Cerca de mí:** ordena por distancia en línea recta, todo en el teléfono. A más de 6 km de Venecia mide desde Rialto
 - **Cómo llegar:** ruta a pie de Google Maps con las mismas coordenadas de la tarjeta
 - **Opcionales por tarjeta:** `place-tag` (cocina), `place-desc`, `place-tip` (qué pedir)
-- **Pendiente de Julián:** favoritos, precios, qué pedir, textos de 11 lugares y confirmar si Al Vecio Canton es apto para celíacos
+- **Pendiente de Julián:** favoritos, precios, qué pedir y textos de 11 lugares
 
 ---
 
