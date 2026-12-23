@@ -12,6 +12,10 @@ Subcarpetas:
 - `Images/fotografia/` — galería y hero de fotografía
 - `Images/tours/` — tarjetas de tours
 
+**Formato:** la web usa las versiones `.webp`; los `.jpg`/`.png` con el mismo nombre son los originales y no se cargan (excepto 4 tarjetas de tours, que siguen en `.jpg`).
+- Hero: 1920 px de ancho · Categorías: 1400 px
+- Galería: `X-thumb.webp` en la grilla y `X.webp` (máx. 2000 px) en el visor, vía `data-full`
+
 ---
 
 ## Hero del index (`index.html` + `css/style.css`)
@@ -28,17 +32,18 @@ Subcarpetas:
 
 - Embed: `https://www.youtube.com/embed/F05SgvXtL6o?start=18&rel=0&modestbranding=1`
 - Título: "Venecia, a través de nuestros ojos"
-- Eyebrow: "Enterate de más"
+- Eyebrow: "Entérate de más"
 - Estilos: `.video-section`, `.video-eyebrow`, `.video-title`, `.video-wrapper` (proporción 16:9 con `padding-bottom: 56.25%`)
 
 ---
 
 ## Fotografía (`fotografia.html`)
 
-- **Hero**: `Images/fotografia/DSC09859.jpg`, `background-position: center 30%`
+- **Hero**: `Images/fotografia/DSC09859-hero.webp`, `background-position: center 30%`
 - **Galería**: 8 fotos, grid 3/2/1 col, lightbox con flechas y teclado
 - **Video**: `https://www.youtube.com/embed/UdObR4InuNs`
 - **Paquetes**: Básico €80 · Estándar €150 · Premium €280
+- **Botones de paquete**: cada uno abre WhatsApp con el nombre, duración y precio ya escritos. Si cambia un precio, actualizar también ese mensaje
 - **Contacto**: botón WhatsApp (`wa.me/393716650295`) con mensaje predeterminado *"Hola Julián, me gustaría reservar una sesión de fotos en Venecia"*. Reemplazó al formulario Netlify (`name="reserva-foto"`) porque la página de contacto no funcionaba.
 
 ---
