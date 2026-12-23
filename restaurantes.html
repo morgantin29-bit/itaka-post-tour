@@ -103,6 +103,7 @@
         </div>
 
         <p class="food-status" id="foodStatus" role="status"><strong>32 lugares</strong></p>
+        <p class="food-notice" id="foodFar" hidden>Ahora estás lejos del centro de Venecia. Te mostramos las distancias desde el puente de Rialto.</p>
         <p class="food-notice" id="foodGluten" hidden>Si eres celíaco, avísalo siempre antes de pedir y confirma cómo preparan los platos: la carta y la cocina pueden cambiar.</p>
 
         <div class="places-grid" id="foodList">
@@ -522,6 +523,7 @@
       const nearTxt = document.getElementById('foodNearLabel');
       const status  = document.getElementById('foodStatus');
       const gluten  = document.getElementById('foodGluten');
+      const farMsg  = document.getElementById('foodFar');
       let cat = '';
       let note = '';
 
@@ -566,12 +568,12 @@
         cards.forEach(c => { c._m = meters(from, { lat: +c.dataset.lat, lng: +c.dataset.lng }); });
         cards.sort((a, b) => a._m - b._m).forEach(c => {
           const d = c.querySelector('.place-dist');
-          d.textContent = label(c._m);
+          d.textContent = label(c._m) + (far ? ' de Rialto' : '');
           d.hidden = false;
           list.appendChild(c);
         });
-        note = far ? 'estás lejos de Venecia, así que medimos desde Rialto'
-                   : 'por cercanía, en línea recta';
+        farMsg.hidden = !far;
+        note = 'por cercanía, en línea recta';
         nearTxt.textContent = 'Actualizar';
       }
 
@@ -612,6 +614,8 @@
           { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
         );
       });
+
+      render(); // el total sale de las tarjetas que haya
     })();
   </script>
 

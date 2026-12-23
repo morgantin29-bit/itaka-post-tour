@@ -42,7 +42,7 @@ Subcarpetas:
 - **32 lugares** en una sola lista (`#foodList`). Reemplazó al acordeón de 6 categorías
 - **Categorías** (`data-cat`): `restaurantes`, `pizzerias`, `heladerias`, `bares`, `singluten`, `vegano`
 - **Zonas** (`data-zone`): los 6 sestieri, con el nombre exacto de las opciones de `#foodZone`
-- **Cerca de mí:** ordena por distancia en línea recta, todo en el teléfono. A más de 6 km de Venecia mide desde Rialto
+- **Cerca de mí:** ordena por distancia en línea recta, todo en el teléfono. A más de 6 km de Rialto mide desde el puente, y cada tarjeta dice "de Rialto"
 - **Cómo llegar:** ruta a pie de Google Maps con las mismas coordenadas de la tarjeta
 - **Opcionales por tarjeta:** `place-tag` (cocina), `place-desc`, `place-tip` (qué pedir)
 - **Pendiente de Julián:** favoritos, precios, qué pedir y textos de 11 lugares
